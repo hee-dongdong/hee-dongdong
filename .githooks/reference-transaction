@@ -1,0 +1,16 @@
+#!/bin/sh
+# Git updates origin/main after the server accepts the push.
+[ "$1" = committed ] || exit 0
+while read -r old new ref; do
+  [ "$ref" = refs/remotes/origin/main ] || continue
+  pending=$(git rev-parse --git-path pages-pending)
+  [ -s "$pending" ] || exit 0
+  read -r sender expected < "$pending"
+  [ "$sender" = "$PPID" ] || exit 0
+  : > "$pending"
+  [ "$new" = "$expected" ] || exit 0
+  node scripts/publish.mjs "$new" </dev/null || {
+    echo "Pages deployment failed after push. Retry with npm run deploy." >&2
+    exit 1
+  }
+done

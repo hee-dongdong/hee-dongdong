@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "start": "node --experimental-strip-types server.ts"
+    "start": "node --experimental-strip-types server.ts",
+    "prepare": "node scripts/setup-pages.mjs",
+    "deploy": "node scripts/publish.mjs"
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",

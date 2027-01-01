@@ -6,6 +6,17 @@ Use Node.js 24 and npm. From this folder, run `npm ci` once and `npm run dev` to
 
 Run `npm run build` to type-check and create the static site in `dist/`. After stopping the development server, `npm start` serves that directory with Hono. The site has no database or API. All fonts, styles, and scripts are served locally.
 
+## Publish to both GitHub Pages sites
+
+Push changes to `main` in `hee-dongdong/hee-dongdong`. The primary site is [hee-dongdong.github.io](https://hee-dongdong.github.io/). The [project URL](https://hee-dongdong.github.io/hee-dongdong/) serves the same build.
+
+On a fresh clone, run `npm ci` once with Node.js 24, Git 2.29 or newer, and tar available. The prepare script sets the local Git hooks path to `.githooks` in this repository. It preserves any existing custom hooks. Use a Git account with push access to both repositories. No deployment secrets are stored in the project.
+
+- After a successful command-line push to `origin/main`, the hooks build the exact pushed commit in a temporary directory. Uncommitted work stays local. Keep the terminal open until the publish step finishes.
+- The build goes to `hee-dongdong.github.io:main` and `hee-dongdong:gh-pages`. Treat both publishing branches as generated files. Check [root deployments](https://github.com/hee-dongdong/hee-dongdong.github.io/actions) and [project deployments](https://github.com/hee-dongdong/hee-dongdong/actions) for the final result.
+- This is local push automation. GitHub web edits, server-side merges and clients that skip Git hooks do not run it. To publish an existing remote commit or retry after an error, run `git fetch origin main` and `npm run deploy` in a trusted checkout. A failed build leaves the published sites unchanged. A publishing error after one branch updates may require a retry.
+- To disable the hooks in this clone, run `git config --local core.hooksPath .git/hooks`.
+
 ## Content
 
 The [original research profile](https://heedong-kim-research.heedonggpu.chatgpt.site/) supplied the initial biography and publication records. Heedong supplied the current research interests, email address and the [portrait](src/assets/heedong-kim.png). The portrait has its original pixels with ancillary metadata removed.

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Record intent only. A rejected push or dry run cannot trigger a release.
+set -eu
+[ "$1" = origin ] || exit 0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = refs/heads/main ] && [ "$local_ref" != "(delete)" ]; then
+    printf '%s\n' "$PPID $local_sha" > "$(git rev-parse --git-path pages-pending)"
+  fi
+done
