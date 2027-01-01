@@ -94,7 +94,7 @@ function PaperRow({ paper }: { paper: Paper }) {
           {(paper.arxiv || paper.workshopPaper) && (
             <Button variant="ghost" size="sm" asChild>
               <a href={paperUrl(paper)} title={paper.workshopPaper?.title} target="_blank" rel="noreferrer">
-                <FileText />Paper{paper.workshopPaper && ` · ${paper.workshopPaper.name}`}
+                <FileText className="paper-icon" />Paper{paper.workshopPaper && ` · ${paper.workshopPaper.name}`}
               </a>
             </Button>
           )}
