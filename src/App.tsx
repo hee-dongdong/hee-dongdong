@@ -26,16 +26,16 @@ function WaveBackground() {
     <svg className="waves" aria-hidden="true" viewBox="0 0 1600 180" preserveAspectRatio="none">
       <defs>
         <linearGradient id="tide">
-          <stop stopColor="#57cfea" />
-          <stop offset=".35" stopColor="#528bfa" />
-          <stop offset=".66" stopColor="#a876f6" />
-          <stop offset="1" stopColor="#45d6c8" />
+          <stop stopColor="var(--wave-shadow)" />
+          <stop offset=".35" stopColor="var(--wave-light)" />
+          <stop offset=".66" stopColor="var(--wave-shadow)" />
+          <stop offset="1" stopColor="var(--wave-light)" />
         </linearGradient>
       </defs>
       <g fill="url(#tide)">
-        <path opacity=".1" d="M-400 -30H2000V80 C1620 250 1360 30 980 106 S250 194 -400 64Z" />
-        <path opacity=".11" d="M-400 -30H2000V130 C1450 38 1280 212 830 125 S130 74 -400 160Z" />
-        <path opacity=".095" d="M-400 -30H2000V118 C1590 180 1230 23 780 102 S100 112 -400 72Z" />
+        <path opacity=".13" d="M-400 -30H2000V80 C1620 250 1360 30 980 106 S250 194 -400 64Z" />
+        <path opacity=".145" d="M-400 -30H2000V130 C1450 38 1280 212 830 125 S130 74 -400 160Z" />
+        <path opacity=".125" d="M-400 -30H2000V118 C1590 180 1230 23 780 102 S100 112 -400 72Z" />
       </g>
     </svg>
   )

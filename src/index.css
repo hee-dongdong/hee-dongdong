@@ -70,24 +70,46 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Graphite palette shared by the page and its controls. */
+:root {
+  --background: #fcfbf8;
+  --ink: #1d1d1b;
+  --secondary-ink: #595954;
+  --brand: #292925;
+  --panel: #f2f1ed;
+  --name-start: #20201f;
+  --name-middle: #50504c;
+  --name-highlight: #858074;
+  --wave-shadow: #b7b5aa;
+  --wave-light: #e6e2da;
+  --foreground: var(--ink);
+  --border: color-mix(in srgb, var(--ink) 15%, var(--background));
+  --muted-foreground: var(--secondary-ink);
+  --accent: color-mix(in srgb, var(--ink) 8%, var(--background));
+  --accent-foreground: var(--ink);
+  --popover: var(--background);
+  --popover-foreground: var(--ink);
+  color-scheme: light;
+}
+:root.dark {
+  --background: #171715;
+  --ink: #f3f2ed;
+  --secondary-ink: #b9b8af;
+  --brand: #eae8df;
+  --panel: #21211f;
+  --name-start: #fffdf7;
+  --name-middle: #d9d8cf;
+  --name-highlight: #aaa89f;
+  --wave-shadow: #5f605a;
+  --wave-light: #afaeaa;
+  color-scheme: dark;
+}
+
 @layer base {
   * { @apply border-border outline-ring/50; }
   html {
-    --ink: #1d1d20;
-    --secondary-ink: #5f6069;
-    --brand: #0665dc;
-    --panel: #f5f5f7;
     --nav-size: 4.5rem;
     scroll-padding-top: calc(var(--nav-size) + 1.45rem);
-    color-scheme: light;
-  }
-  html.dark {
-    --ink: #f5f5f7;
-    --secondary-ink: #b1b2bc;
-    --brand: #7cbaff;
-    --panel: #1c1c1f;
-    --background: #101012;
-    color-scheme: dark;
   }
   body {
     @apply bg-background font-sans antialiased;
@@ -98,7 +120,7 @@
   a, button { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
   a:focus-visible, canvas:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
-  ::selection { background-color: #62a7ff50; }
+  ::selection { background-color: color-mix(in srgb, var(--brand) 20%, transparent); }
 }
 
 .wrap { width: min(86%, 70rem); margin-inline: auto; }
@@ -120,10 +142,6 @@
 header.at-top {
   background: transparent;
   border-color: transparent;
-}
-.light header.at-top {
-  --brand: #074fbf;
-  --secondary-ink: #4e5061;
 }
 header {
   background: var(--background);
@@ -149,7 +167,7 @@ nav a:hover, nav a[aria-current], .footer-base a:hover, .paper h4 a:hover, .inst
   outline: none;
 }
 .hero-copy { position: relative; z-index: 1; }
-.role { color: var(--brand); font-size: 1.17rem; font-weight: 620; letter-spacing: -.02em; margin-bottom: 1.1rem; }
+.role { color: var(--secondary-ink); font-size: 1.17rem; font-weight: 620; letter-spacing: -.02em; margin-bottom: 1.1rem; }
 .hero h1 {
   font-weight: 745;
   font-size: clamp(3rem, 5.9vw, 5.2rem);
@@ -158,13 +176,12 @@ nav a:hover, nav a[aria-current], .footer-base a:hover, .paper h4 a:hover, .inst
   margin-left: -.05em;
 }
 .hero h1 span {
-  background-image: linear-gradient(110deg, #0074f2 3%, #285dee 27%, #7356ef 51%, #bd288c 75%, #2165e5);
+  background-image: linear-gradient(110deg, var(--name-start), var(--name-middle) 48%, var(--name-highlight) 74%, var(--name-start));
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.dark .hero h1 span { background-image: linear-gradient(100deg, #67c3ff, #859dff 25%, #bf96ff 50%, #ff92d1 75%, #68ccff); }
 .bio {
   font-size: clamp(1.15rem, 1.52vw, 1.35rem);
   font-weight: 470;
@@ -179,15 +196,15 @@ nav a:hover, nav a[aria-current], .footer-base a:hover, .paper h4 a:hover, .inst
 .hero-actions { gap: 1.4rem; margin-top: 2rem; }
 .email-cta {
   border-radius: 100px;
-  background: #086be6;
-  color: white;
+  background: var(--brand);
+  color: var(--background);
   height: 3rem;
   font-size: 1rem;
   font-weight: 560;
   padding-inline: 1.52rem;
   letter-spacing: -.02em;
 }
-.email-cta:hover { background: #005ecf; }
+.email-cta:hover { background: color-mix(in srgb, var(--brand), var(--ink) 22%); }
 .socials { gap: .5rem; }
 .socials a { border-radius: 50%; }
 .sculpture {
@@ -197,14 +214,6 @@ nav a:hover, nav a[aria-current], .footer-base a:hover, .paper h4 a:hover, .inst
   aspect-ratio: 1.17;
   isolation: isolate;
 }
-.sculpture::before {
-  content: "";
-  position: absolute;
-  inset: 7% 0 -5%;
-  background: radial-gradient(ellipse, #bfd7ff55, #decfff15 51%, transparent 70%);
-  z-index: -1;
-}
-.dark .sculpture::before { opacity: .45; }
 /* Enlarge the drawing surface into the existing space around the figure. */
 .sculpture canvas {
   position: absolute;
@@ -287,7 +296,8 @@ nav a:hover, nav a[aria-current], .footer-base a:hover, .paper h4 a:hover, .inst
 .paper-group h3 { margin-bottom: 1.15rem; font-size: clamp(1.4rem, 2.1vw, 1.85rem); letter-spacing: -.04em; font-weight: 660; line-height: 1.25; }
 .paper { display: grid; grid-template-columns: 22% 1fr; gap: 1.75rem; border-top: 1px solid var(--border); padding: 2.25rem 0; }
 .paper:last-child { padding-bottom: 0; }
-.venue { color: var(--brand); font-weight: 610; letter-spacing: -.025em; font-size: 1.05rem; line-height: 1.5; margin-top: .12rem; text-wrap: balance; }
+.venue a { color: var(--brand); }
+.venue { color: var(--secondary-ink); font-weight: 610; letter-spacing: -.025em; font-size: 1.05rem; line-height: 1.5; margin-top: .12rem; text-wrap: balance; }
 .paper h4 { text-wrap: pretty; font-size: clamp(1.25rem, 1.78vw, 1.57rem); font-weight: 630; line-height: 1.3; letter-spacing: -.025em; }
 .authors { margin-top: .85rem; font-size: 1.05rem; color: var(--secondary-ink); line-height: 1.55; }
 .authors strong { font-weight: 650; color: var(--ink); }
